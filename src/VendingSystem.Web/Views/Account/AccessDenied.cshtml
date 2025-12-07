@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Доступ запрещен";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="alert alert-danger text-center">
+                <h4>Доступ запрещен</h4>
+                <p>У вас нет прав для доступа к этой странице.</p>
+                <a href="@Url.Action("Index", "Home")" class="btn btn-primary">На главную</a>
+            </div>
+        </div>
+    </div>
+</div>
+

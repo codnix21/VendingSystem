@@ -1,0 +1,87 @@
+<Window x:Class="VendingSystem.Desktop.Views.Windows.EditVendingMachineWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование торгового автомата" Height="600" Width="600"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Название:" Margin="0,0,0,5"/>
+                <TextBox x:Name="NameTextBox" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Серийный номер:" Margin="0,0,0,5"/>
+                <TextBox x:Name="SerialNumberTextBox" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Инвентарный номер:" Margin="0,0,0,5"/>
+                <TextBox x:Name="InventoryNumberTextBox" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Модель:" Margin="0,0,0,5"/>
+                <TextBox x:Name="ModelTextBox" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Производитель:" Margin="0,0,0,5"/>
+                <TextBox x:Name="ManufacturerTextBox" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Тип автомата:" Margin="0,0,0,5"/>
+                <ComboBox x:Name="MachineTypeComboBox" Margin="0,0,0,15">
+                    <ComboBoxItem Content="Только карта" Tag="CardOnly"/>
+                    <ComboBoxItem Content="Только наличные" Tag="CashOnly"/>
+                    <ComboBoxItem Content="Карта и наличные" Tag="Both"/>
+                </ComboBox>
+                
+                <TextBlock Text="Местоположение:" Margin="0,0,0,5"/>
+                <TextBox x:Name="LocationTextBox" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Страна:" Margin="0,0,0,5"/>
+                <ComboBox x:Name="CountryComboBox" DisplayMemberPath="Name" 
+                          SelectedValuePath="Id" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Компания:" Margin="0,0,0,5"/>
+                <ComboBox x:Name="CompanyComboBox" DisplayMemberPath="Name" 
+                          SelectedValuePath="Id" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Модем:" Margin="0,0,0,5"/>
+                <ComboBox x:Name="ModemComboBox" DisplayMemberPath="SerialNumber" 
+                          SelectedValuePath="Id" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Дата изготовления:" Margin="0,0,0,5"/>
+                <DatePicker x:Name="ManufactureDatePicker" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Дата ввода в эксплуатацию:" Margin="0,0,0,5"/>
+                <DatePicker x:Name="CommissionDatePicker" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Дата последней поверки:" Margin="0,0,0,5"/>
+                <DatePicker x:Name="LastVerificationDatePicker" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Интервал поверки (месяцев):" Margin="0,0,0,5"/>
+                <TextBox x:Name="VerificationIntervalTextBox" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Дата следующего обслуживания:" Margin="0,0,0,5"/>
+                <DatePicker x:Name="NextServiceDatePicker" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Длительность обслуживания (часов):" Margin="0,0,0,5"/>
+                <TextBox x:Name="ServiceDurationTextBox" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Ресурс (часов):" Margin="0,0,0,5"/>
+                <TextBox x:Name="ResourceHoursTextBox" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Статус:" Margin="0,0,0,5"/>
+                <ComboBox x:Name="StatusComboBox" Margin="0,0,0,15">
+                    <ComboBoxItem Content="Работает" Tag="Working"/>
+                    <ComboBoxItem Content="Не работает" Tag="Broken"/>
+                    <ComboBoxItem Content="На обслуживании" Tag="InService"/>
+                </ComboBox>
+            </StackPanel>
+        </ScrollViewer>
+        
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Сохранить" Click="SaveButton_Click" Width="100" Margin="0,0,10,0"/>
+            <Button Content="Отмена" Click="CancelButton_Click" Width="100"/>
+        </StackPanel>
+    </Grid>
+</Window>
+

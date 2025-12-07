@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/2003/05/2006/xaml"
+             xmlns:viewmodel="clr-namespace:VendingSystem.Mobile.ViewModels"
+             x:Class="VendingSystem.Mobile.Views.InspectionProtocolPage"
+             x:DataType="viewmodel:InspectionProtocolViewModel"
+             Title="Протокол осмотра">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+            
+            <Label 
+                Text="Заполните протокол осмотра"
+                FontSize="20"
+                FontAttributes="Bold" />
+
+            <Editor 
+                Text="{Binding Protocol.Notes}"
+                Placeholder="Заметки"
+                HeightRequest="100" />
+
+            <Entry 
+                Text="{Binding Protocol.Pressure, StringFormat='{0:F2}'}"
+                Placeholder="Давление"
+                Keyboard="Numeric" />
+
+            <Entry 
+                Text="{Binding Protocol.Temperature, StringFormat='{0:F2}'}"
+                Placeholder="Температура"
+                Keyboard="Numeric" />
+
+            <Entry 
+                Text="{Binding Protocol.CounterReading}"
+                Placeholder="Показания счетчика"
+                Keyboard="Numeric" />
+
+            <Label 
+                Text="Фото"
+                FontSize="16"
+                FontAttributes="Bold"
+                Margin="0,20,0,0" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button 
+                    Text="Сделать фото"
+                    Command="{Binding TakePhotoCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White" />
+
+                <Button 
+                    Text="Выбрать фото"
+                    Command="{Binding PickPhotoCommand}"
+                    BackgroundColor="{StaticResource Secondary}"
+                    TextColor="White" />
+            </HorizontalStackLayout>
+
+            <Label 
+                Text="Видео"
+                FontSize="16"
+                FontAttributes="Bold"
+                Margin="0,20,0,0" />
+
+            <Button 
+                Text="Записать видео"
+                Command="{Binding RecordVideoCommand}"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="White" />
+
+            <Label 
+                Text="{Binding ErrorMessage}"
+                TextColor="Red"
+                IsVisible="{Binding ErrorMessage, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+
+            <Button 
+                Text="Сохранить"
+                Command="{Binding SaveProtocolCommand}"
+                IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}"
+                BackgroundColor="Green"
+                TextColor="White"
+                Margin="0,30,0,0" />
+
+            <ActivityIndicator 
+                IsRunning="{Binding IsLoading}"
+                IsVisible="{Binding IsLoading}"
+                Color="{StaticResource Primary}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
+

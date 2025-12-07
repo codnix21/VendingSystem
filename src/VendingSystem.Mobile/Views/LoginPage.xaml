@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/2003/05/2006/xaml"
+             xmlns:viewmodel="clr-namespace:VendingSystem.Mobile.ViewModels"
+             x:Class="VendingSystem.Mobile.Views.LoginPage"
+             x:DataType="viewmodel:LoginViewModel"
+             Title="Вход в систему">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+            
+            <Label 
+                Text="Система управления вендинговыми аппаратами"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                Margin="0,0,0,30" />
+
+            <Entry 
+                Text="{Binding Email}"
+                Placeholder="Email"
+                Keyboard="Email"
+                IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}" />
+
+            <Entry 
+                Text="{Binding Password}"
+                Placeholder="Пароль"
+                IsPassword="True"
+                IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}" />
+
+            <Label 
+                Text="{Binding ErrorMessage}"
+                TextColor="Red"
+                IsVisible="{Binding ErrorMessage, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+
+            <Button 
+                Text="Войти"
+                Command="{Binding LoginCommand}"
+                IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="White"
+                Margin="0,20,0,0" />
+
+            <ActivityIndicator 
+                IsRunning="{Binding IsLoading}"
+                IsVisible="{Binding IsLoading}"
+                Color="{StaticResource Primary}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
+

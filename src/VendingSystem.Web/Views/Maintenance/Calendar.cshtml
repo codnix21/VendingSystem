@@ -1,0 +1,104 @@
+@{
+    ViewData["Title"] = "Календарь обслуживания";
+    var maintenances = ViewBag.Maintenances as List<VendingSystem.API.Models.Maintenance> ?? new List<VendingSystem.API.Models.Maintenance>();
+    var overdue = ViewBag.Overdue as List<VendingSystem.API.Models.Maintenance> ?? new List<VendingSystem.API.Models.Maintenance>();
+    var upcoming = ViewBag.Upcoming as List<VendingSystem.API.Models.Maintenance> ?? new List<VendingSystem.API.Models.Maintenance>();
+    var month = ViewBag.Month as int? ?? DateTime.Now.Month;
+    var year = ViewBag.Year as int? ?? DateTime.Now.Year;
+    
+    // Функция для перевода типа обслуживания на русский
+    string GetMaintenanceTypeDisplay(string maintenanceType)
+    {
+        return maintenanceType switch
+        {
+            "Planned" => "Плановое",
+            "Emergency" => "Аварийное",
+            "Preventive" => "Профилактическое",
+            _ => maintenanceType
+        };
+    }
+}
+
+<div class="container mt-4">
+    <h2>Календарь обслуживания</h2>
+    
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5>Просроченные (@overdue.Count)</h5>
+                </div>
+                <div class="card-body">
+                    @foreach (var item in overdue.Take(5))
+                    {
+                        <div class="mb-2">
+                            <strong>@item.VendingMachine?.Name</strong><br/>
+                            <small>@item.MaintenanceDate.ToString("dd.MM.yyyy")</small>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card border-warning">
+                <div class="card-header bg-warning">
+                    <h5>Приближающиеся (@upcoming.Count)</h5>
+                </div>
+                <div class="card-body">
+                    @foreach (var item in upcoming.Take(5))
+                    {
+                        <div class="mb-2">
+                            <strong>@item.VendingMachine?.Name</strong><br/>
+                            <small>@item.MaintenanceDate.ToString("dd.MM.yyyy")</small>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">@(new DateTime(year, month, 1).ToString("MMMM yyyy", new System.Globalization.CultureInfo("ru-RU")))</h5>
+                    <div>
+                        <a href="@Url.Action("Calendar", new { month = month == 1 ? 12 : month - 1, year = month == 1 ? year - 1 : year })" class="btn btn-sm btn-outline-secondary">←</a>
+                        <a href="@Url.Action("Calendar", new { month = DateTime.Now.Month, year = DateTime.Now.Year })" class="btn btn-sm btn-outline-primary">Сегодня</a>
+                        <a href="@Url.Action("Calendar", new { month = month == 12 ? 1 : month + 1, year = month == 12 ? year + 1 : year })" class="btn btn-sm btn-outline-secondary">→</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Дата</th>
+                                <th>Автомат</th>
+                                <th>Тип</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (maintenances.Any())
+                            {
+                                @foreach (var item in maintenances.OrderBy(m => m.MaintenanceDate))
+                                {
+                                    <tr class="@(item.MaintenanceDate < DateTime.Today ? "table-danger" : item.MaintenanceDate <= DateTime.Today.AddDays(7) ? "table-warning" : "")">
+                                        <td>@item.MaintenanceDate.ToString("dd.MM.yyyy")</td>
+                                        <td>@item.VendingMachine?.Name</td>
+                                        <td>@GetMaintenanceTypeDisplay(item.MaintenanceType)</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">Нет записей обслуживания на этот месяц</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

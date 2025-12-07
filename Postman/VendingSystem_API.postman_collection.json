@@ -1,0 +1,446 @@
+{
+	"info": {
+		"_postman_id": "vending-system-api",
+		"name": "Vending System API",
+		"description": "Коллекция API для системы управления вендинговыми аппаратами",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Авторизация",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has token\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('token');",
+									"    pm.environment.set(\"authToken\", jsonData.token);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@vending.ru\",\n    \"password\": \"Password123!\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "login"]
+						},
+						"description": "Авторизация пользователя. Возвращает JWT токен."
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"refreshToken\": \"{{refreshToken}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/refresh-token",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "refresh-token"]
+						},
+						"description": "Обновление JWT токена"
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/logout",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "logout"]
+						},
+						"description": "Выход из системы и инвалидация токена"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Торговые аппараты",
+			"item": [
+				{
+					"name": "Get All Machines",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/vendingmachines",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "vendingmachines"]
+						},
+						"description": "Получить список всех торговых аппаратов"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Machine by ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/vendingmachines/{{machineId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "vendingmachines", "{{machineId}}"]
+						},
+						"description": "Получить информацию о торговом аппарате по ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Machine",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"ТА-005\",\n    \"serialNumber\": \"SN-005\",\n    \"inventoryNumber\": \"INV-005\",\n    \"model\": \"VM-2000\",\n    \"manufacturer\": \"VendingTech\",\n    \"machineType\": \"Both\",\n    \"location\": \"г. Москва, ТЦ\",\n    \"countryId\": 1,\n    \"companyId\": 1,\n    \"manufactureDate\": \"2024-01-01\",\n    \"commissionDate\": \"2024-01-15\",\n    \"resourceHours\": 10000,\n    \"status\": \"Working\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/vendingmachines",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "vendingmachines"]
+						},
+						"description": "Создать новый торговый аппарат"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Machine",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"ТА-005 Updated\",\n    \"serialNumber\": \"SN-005\",\n    \"inventoryNumber\": \"INV-005\",\n    \"model\": \"VM-2000\",\n    \"manufacturer\": \"VendingTech\",\n    \"machineType\": \"Both\",\n    \"location\": \"г. Москва, ТЦ\",\n    \"countryId\": 1,\n    \"companyId\": 1,\n    \"manufactureDate\": \"2024-01-01\",\n    \"commissionDate\": \"2024-01-15\",\n    \"resourceHours\": 10000,\n    \"status\": \"Working\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/vendingmachines/{{machineId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "vendingmachines", "{{machineId}}"]
+						},
+						"description": "Обновить информацию о торговом аппарате"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Machine",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/vendingmachines/{{machineId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "vendingmachines", "{{machineId}}"]
+						},
+						"description": "Удалить торговый аппарат"
+					},
+					"response": []
+				},
+				{
+					"name": "Unbind Modem",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/vendingmachines/{{machineId}}/unbind-modem",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "vendingmachines", "{{machineId}}", "unbind-modem"]
+						},
+						"description": "Отвязать модем от торгового аппарата"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Мониторинг",
+			"item": [
+				{
+					"name": "Get All Machines Monitoring",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has connectionStatus\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData[0]).to.have.property('connectionStatus');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/monitoring/machines",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "monitoring", "machines"]
+						},
+						"description": "Получить данные мониторинга для всех аппаратов"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Machine Monitoring",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/monitoring/machines/{{machineId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "monitoring", "machines", "{{machineId}}"]
+						},
+						"description": "Получить данные мониторинга для конкретного аппарата"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Уведомления",
+			"item": [
+				{
+					"name": "Get User Notifications",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/notifications",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "notifications"]
+						},
+						"description": "Получить уведомления пользователя"
+					},
+					"response": []
+				},
+				{
+					"name": "Mark Notification as Read",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/notifications/{{notificationId}}/read",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "notifications", "{{notificationId}}", "read"]
+						},
+						"description": "Отметить уведомление как прочитанное"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://localhost:7000",
+			"type": "string"
+		},
+		{
+			"key": "authToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "machineId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "companyId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "refreshToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "notificationId",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}
+

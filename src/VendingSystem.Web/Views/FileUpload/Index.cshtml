@@ -1,0 +1,66 @@
+@model List<VendingSystem.Web.Services.VendingMachineImportResult>
+@{
+    ViewData["Title"] = "Загрузка файлов";
+}
+
+<div class="container mt-4">
+    <h2>Загрузка данных торговых автоматов</h2>
+    <p class="text-muted">Поддерживаемые форматы: Excel (.xlsx, .xls) и CSV</p>
+    
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+    
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success">@ViewBag.Success</div>
+    }
+    
+    <div class="card mt-4">
+        <div class="card-body">
+            <form asp-action="Upload" method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="file" class="form-label">Выберите файл</label>
+                    <input type="file" class="form-control" id="file" name="file" accept=".xlsx,.xls,.csv" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Загрузить</button>
+            </form>
+        </div>
+    </div>
+    
+    @if (Model != null && Model.Any())
+    {
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5>Результаты импорта</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Строка</th>
+                            <th>Серийный номер</th>
+                            <th>Название</th>
+                            <th>Статус</th>
+                            <th>Сообщение</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var result in Model)
+                        {
+                            <tr class="@(result.Success ? "table-success" : "table-danger")">
+                                <td>@result.RowNumber</td>
+                                <td>@result.SerialNumber</td>
+                                <td>@result.Name</td>
+                                <td>@(result.Success ? "Успешно" : "Ошибка")</td>
+                                <td>@result.ErrorMessage</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+

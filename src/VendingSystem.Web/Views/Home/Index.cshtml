@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Главная";
+    var userName = ViewBag.UserName as string ?? "Пользователь";
+    var userRole = ViewBag.UserRole as string ?? "";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="display-4">Система управления вендинговыми аппаратами</h1>
+            <p class="lead">Web модуль франчайзера</p>
+            <p class="text-muted">Добро пожаловать, @userName! (@userRole)</p>
+            <hr />
+            
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Загрузка данных</h5>
+                            <p class="card-text">Загрузка данных торговых автоматов из Excel/CSV файлов</p>
+                            <a href="@Url.Action("Index", "FileUpload")" class="btn btn-primary">Загрузить файл</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Календарь обслуживания</h5>
+                            <p class="card-text">Планирование и отслеживание обслуживания торговых автоматов</p>
+                            <a href="@Url.Action("Calendar", "Maintenance")" class="btn btn-primary">Открыть календарь</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">График работ</h5>
+                            <p class="card-text">Распределение задач между инженерами и управление графиком</p>
+                            <a href="@Url.Action("Index", "Schedule")" class="btn btn-primary">Открыть график</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">API</h5>
+                            <p class="card-text">REST API для взаимодействия с системой</p>
+                            <a href="http://localhost:5000/swagger" class="btn btn-primary" target="_blank">Открыть Swagger</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
