@@ -15,6 +15,7 @@
     <MauiXamlEnableDefaultCompileItems>true</MauiXamlEnableDefaultCompileItems>
     <EnableDefaultItems>true</EnableDefaultItems>
     <EnableDefaultXamlItems>true</EnableDefaultXamlItems>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
 
     <!-- Display name -->
     <ApplicationTitle>Vending System</ApplicationTitle>
@@ -62,10 +63,39 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
   </ItemGroup>
 
-  <!-- Explicitly include XAML files for compilation -->
+  <!-- Explicitly include XAML files to ensure they are compiled -->
   <ItemGroup>
-    <MauiXaml Include="**\*.xaml" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
+    <MauiXaml Include="App.xaml" />
+    <MauiXaml Include="AppShell.xaml" />
+    <MauiXaml Include="Views\LoginPage.xaml" />
+    <MauiXaml Include="Views\MainPage.xaml" />
+    <MauiXaml Include="Views\ServiceRequestsPage.xaml" />
+    <MauiXaml Include="Views\InspectionProtocolPage.xaml" />
+    <MauiXaml Include="Resources\Styles\Colors.xaml" />
+    <MauiXaml Include="Resources\Styles\Styles.xaml" />
   </ItemGroup>
+
+  <!-- Prevent building for Any CPU - MAUI requires a specific platform -->
+  <Target Name="CheckPlatform" BeforeTargets="Build">
+    <Error Condition="'$(Platform)' == 'AnyCPU' OR '$(Platform)' == 'Any CPU' OR ('$(Platform)' == '' AND '$(TargetFramework)' == '')" 
+           Text="
+================================================================================
+ОШИБКА: .NET MAUI проекты НЕ МОГУТ собираться для 'Any CPU'!
+================================================================================
+
+В Visual Studio 2022 ВЫБЕРИТЕ КОНКРЕТНУЮ ПЛАТФОРМУ:
+
+1. Найдите выпадающий список рядом с кнопкой запуска (обычно вверху)
+2. Выберите одну из платформ:
+   - Для Android: выберите эмулятор (например, 'Pixel 2 - API 35')
+   - Для Windows: выберите 'net8.0-windows10.0.19041.0'
+   - Для iOS: выберите симулятор iOS
+3. НЕ ИСПОЛЬЗУЙТЕ 'Any CPU' - это не поддерживается!
+
+После выбора платформы попробуйте собрать проект снова.
+================================================================================
+" />
+  </Target>
 
 </Project>
 

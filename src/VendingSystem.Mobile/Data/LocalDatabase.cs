@@ -10,7 +10,7 @@ public class LocalDatabase
     public LocalDatabase(string dbPath)
     {
         _database = new SQLiteAsyncConnection(dbPath);
-        InitializeAsync();
+        _ = InitializeAsync(); // Fire and forget - initialization will complete asynchronously
     }
 
     private async Task InitializeAsync()
